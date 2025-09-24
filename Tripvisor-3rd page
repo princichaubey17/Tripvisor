@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TripVisor - Tourism App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background: #f6f6f6; }
+    .main-container { max-width: 400px; margin: 40px auto; background: #fff; border-radius: 18px; box-shadow: 0 3px 18px rgba(0,0,0,0.08); min-height: 750px; }
+    .topbar { padding: 18px 18px 6px 18px;}
+    .search-input { border-radius: 8px; border: 1px solid #eee; font-size: 1rem; width: 68%; }
+    .navbuttons { display: flex; gap: 8px; padding: 4px 18px 12px 18px;}
+    .navbutton { background: #f3f3f3; border: none; border-radius: 8px; flex: 1; font-size: 1rem; padding: 7px 0; display: flex; align-items: center; justify-content: center; cursor:pointer;}
+    .promo { margin: 12px; border-radius: 10px; overflow: hidden; position: relative; }
+    .promo img { width: 100%; height: 100px; object-fit: cover; }
+    .promo-text { position: absolute; top: 13px; left: 17px; color: #fff; font-weight: 600; font-size: 1.13rem; background: rgba(20, 20, 20, 0.13); border-radius: 6px; padding: 5px 12px;}
+    .section { padding: 6px 17px 0 17px;}
+    .rowcards { display: flex; gap: 9px;}
+    .slot-card { background: #eaf3fb; border-radius: 11px; flex: 1; overflow: hidden; cursor:pointer; transition: box-shadow 0.2s;}
+    .slot-card:hover { box-shadow: 0 0 0 3px #007eac33;}
+    .slot-card img { width: 100%; height: 66px; object-fit: cover; border-radius: 9px 9px 0 0;}
+    .slot-title, .place-title { background: #e6e8ed; font-size: 1.04rem; font-weight: 600; padding: 8px 0; border-radius: 0 0 9px 9px;}
+    .section-header { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.05rem; margin-bottom: 4px;}
+    .trips-row { display: flex; gap: 10px;}
+    .trip-card { background: #e8f7fb; border-radius: 11px; flex: 1; box-shadow: 0 1px 8px rgba(0,0,0,.07); overflow: hidden;}
+    .trip-card img { width: 100%; height: 66px; object-fit: cover; border-radius: 9px 9px 0 0;}
+    .trip-title { font-weight: 700; font-size: 0.98rem; margin: 6px 0 1px 0;}
+    .trip-price { color: #048fbf; font-size: .91rem;}
+    .bottomnav { position: fixed; bottom: 20px; left: 0; right: 0; max-width: 400px; margin: auto; background: #fff; border-radius: 15px; box-shadow: 0 1px 10px rgba(0,0,0,0.09); display: flex; align-items: center; justify-content: space-between; padding: 10px 36px; }
+    .bottomnav a { color: #222; font-size: 1.22rem; text-decoration: none; cursor: pointer;}
+    .feedback { position: fixed; top: 18px; right: 20px; background: #30adf7; color: white; border-radius: 8px; padding: 8px 20px; font-weight: 500; z-index: 10; display: none;}
+  </style>
+</head>
+<body>
+  <div id="feedback" class="feedback"></div>
+  <div class="main-container">
+    <!-- Top Bar -->
+    <div class="topbar d-flex align-items-center justify-content-between">
+      <span style="font-weight:bold;font-size:1.15rem">TripVisor</span>
+      <input class="search-input" type="text" placeholder="Search">
+    </div>
+    <!-- Navigation Buttons -->
+    <div class="navbuttons">
+      <button class="navbutton"><i class="fa fa-heart"></i>&nbsp;Favorites</button>
+      <button class="navbutton"><i class="fa fa-history"></i>&nbsp;History</button>
+      <button class="navbutton"><i class="fa fa-star"></i>&nbsp;Reviews</button>
+    </div>
+    <!-- Promo Banner -->
+    <div class="promo">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80">
+      <div class="promo-text">get pre-planned trip<br>with us at very affordable prices</div>
+    </div>
+    <!-- Hotels & Places (Clickable Slots) -->
+    <div class="section">
+      <div class="rowcards mb-2">
+        <div class="slot-card" onclick="showFeedback('Hotels slot clicked')">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=180&q=80">
+          <div class="slot-title">Hotels</div>
+        </div>
+        <div class="slot-card" onclick="showFeedback('Places slot clicked')">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=180&q=80">
+          <div class="place-title">Places</div>
+        </div>
+      </div>
+    </div>
+    <!-- Trips -->
+    <div class="section">
+      <div class="section-header">
+        Trips
+        <a href="#" class="text-info small">see all</a>
+      </div>
+      <div class="trips-row">
+        <div class="trip-card">
+          <img src="https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=140&q=80">
+          <div class="trip-title">Venue : Manali</div>
+          <div class="trip-price">Price : Only 29,999/-</div>
+        </div>
+        <div class="trip-card" style="background:#dff7fa;">
+          <img src="https://images.unsplash.com/photo-1509228468518-e7fad0c1d4a1?auto=format&fit=crop&w=140&q=80">
+          <div class="trip-title">Venue : Kashmir</div>
+          <div class="trip-price">Price : Only 29,999/-</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:70px"></div>
+  </div>
+  <!-- Bottom Navigation -->
+  <div class="bottomnav">
+    <a onclick="showFeedback('Home clicked')"><i class="fa fa-home"></i></a>
+    <a onclick="showFeedback('Favorites menu clicked')"><i class="fa fa-heart"></i></a>
+    <a onclick="showFeedback('Notifications clicked')"><i class="fa fa-bell"></i></a>
+    <a onclick="showFeedback('Profile clicked')"><i class="fa fa-user"></i></a>
+  </div>
+  <script>
+    function showFeedback(message) {
+      var feedback = document.getElementById('feedback');
+      feedback.innerText = message;
+      feedback.style.display = 'block';
+      setTimeout(function() {
+        feedback.style.display = 'none';
+      }, 1100);
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
